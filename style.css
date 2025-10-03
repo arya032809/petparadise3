@@ -1,0 +1,308 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: justify;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5efe6; /* Light beige */
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  /* Removed justify-content and align-items from here 
+     because your layout uses fixed sidebar and header */
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  width: 200px;
+  top: 0;
+  bottom: 0;
+  background-color: #2f3640;
+  padding-top: 80px; /* Space for header */
+  overflow-y: auto;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1001;
+}
+
+.sidebar ul {
+  list-style: none;
+  position: relative;
+}
+
+.sidebar ul li {
+  padding: 15px;
+  position: relative;
+}
+
+.sidebar ul li a {
+  color: #f5efe6;
+  text-decoration: none;
+  display: block;
+  font-weight: bold;
+}
+
+.sidebar ul li a:hover {
+  background-color: #3d3d3d;
+  border-left: 4px solid #6ab04c;
+  padding-left: 11px;
+}
+
+/* Submenu */
+.sidebar ul li ul {
+  position: absolute;
+  left: 200px; /* Right next to the sidebar */
+  top: 0;
+  background-color: #2f3640;
+  width: 200px;
+  padding: 10px 0;
+  display: none; /* Initially hidden */
+  z-index: 1100; /* Above sidebar */
+}
+
+.sidebar ul li:hover > ul {
+  display: block;
+}
+
+.sidebar ul li ul li {
+  padding: 10px 20px;
+}
+
+.sidebar ul li ul li a {
+  font-weight: normal;
+  color: #f5efe6;
+  padding-left: 20px;
+  border: none;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 200px;
+  right: 0;
+  background-color: #6ab04c;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-family: 'Lobster', cursive;
+  font-size: 2.2rem;
+  margin: 0;
+  color: white;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  border: 2px solid white;
+  margin-right: 10px;
+}
+#header-greeting {
+  margin-left: auto;
+  text-align: right;
+}
+
+.header-greeting {
+  font-size: 0.9rem; /* Smaller text */
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Main content */
+main {
+  margin-left: 400px; /* 200 for sidebar + 200 for submenu */
+  margin-top: 100px; /* Space for fixed header */
+  padding: 20px;
+  background-color: #fff5e1;
+  flex: 1;
+  min-height: calc(100vh - 140px);
+  border-radius: 8px;
+  margin-bottom: 60px;
+  font-family: 'Poppins', sans-serif;
+  transition: margin-left 0.3s ease;
+}
+
+
+/* Product Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card {
+  display: block;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  padding: 15px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-card img, .card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Page titles */
+.page-title {
+  margin-top: 30px;
+}
+
+main h2 {
+  font-size: 1.8rem;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Back button */
+.back-button {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 8px 16px;
+  background-color: #6ab04c;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #4cd137;
+}
+
+/* Form styles (for smaller centered form) */
+form {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  color: #6ab04c;
+}
+
+form .form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="tel"],
+form input[type="date"],
+form textarea,
+form input[type="file"] {
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form input[type="tel"]:focus,
+form input[type="date"]:focus,
+form textarea:focus,
+form input[type="file"]:focus {
+  outline: none;
+  border-color: #6ab04c;
+}
+
+form textarea {
+  resize: vertical;
+  font-family: 'Poppins', sans-serif;
+}
+
+button {
+  background-color: #6ab04c;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #519839;
+}
+
+.error {
+  color: #d63031;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 200px;
+  right: 0;
+  background-color: #6ab04c;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
